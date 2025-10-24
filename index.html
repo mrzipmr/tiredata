@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Складские данные Firestore</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-firestore.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Складские данные (Firestore)</h1>
+        <div class="controls">
+            
+            <div class="toggle-container">
+                <span>Зима</span>
+                <label class="switch">
+                    <input type="checkbox" id="seasonToggle">
+                    <span class="slider round"></span>
+                </label>
+                <span>Лето</span>
+            </div>
+            
+            <button id="loadDataBtn">Обновить данные</button>
+        </div>
+    </header>
+
+    <!-- 1. Главный ряд: Фильтр по Количеству (Активен "Все" по умолчанию) -->
+    <div id="quantityFilterRange" class="range-container">
+        <div class="range-item active-filter" data-quantity-value="none">Все</div>
+        <div class="range-item" data-quantity-value="1+">1+</div>
+        <div class="range-item" data-quantity-value="2+">2+</div>
+        <div class="range-item" data-quantity-value="4+">4+</div>
+    </div>
+    
+    <!-- 2. Каскадные Фильтры Размера -->
+    <div id="sizeFiltersContainer">
+        <!-- 2.1. Третье число (Зависит от Количества) -->
+        <div id="thirdNumFilter" class="range-container disabled-filter"></div>
+        
+        <!-- 2.2. Первое число (Зависит от 2.1) -->
+        <div id="firstNumFilter" class="range-container disabled-filter"></div>
+        
+        <!-- 2.3. Центральное число (Зависит от 2.2) -->
+        <div id="aspectFilterRange" class="range-container disabled-filter"></div>
+    </div>
+    
+    <div id="status" class="info">Загрузка данных...</div>
+    <div id="dataTableContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

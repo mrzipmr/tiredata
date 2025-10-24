@@ -1,0 +1,236 @@
+/* --- Глобальные стили --- */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f9;
+}
+
+header {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    color: #333;
+}
+
+.controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* --- Стили для Статуса и Кнопки --- */
+#status {
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    background-color: #e0f7fa;
+    color: #00796b;
+}
+
+.error {
+    background-color: #ffdddd;
+    color: #d8000c;
+}
+
+#loadDataBtn {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#loadDataBtn:hover {
+    background-color: #0056b3;
+}
+
+/* --- Стили для Тумблера Сезона --- */
+.toggle-container {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    color: #555;
+}
+.toggle-container span:first-child {
+    color: #007bff; /* Зима - синий */
+    margin-right: 5px;
+}
+.toggle-container input:checked + .slider ~ span:first-child {
+    color: #555; 
+}
+.toggle-container input:checked + .slider ~ span:last-child {
+    color: #ff6347; /* Лето - оранжевый/красный */
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+    margin: 0 10px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #007bff; /* Зима */
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: #ff6347; /* Лето */
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* --- Стили для Интерактивных Рядов Чисел --- */
+.range-container {
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    min-height: 40px; 
+    align-items: center;
+}
+
+.range-item {
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    border: 1px solid transparent;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+    user-select: none;
+}
+
+/* Состояния элементов ряда */
+.available {
+    color: white;
+    background-color: #4CAF50; /* Зеленый - присутствует */
+}
+.available:hover {
+    opacity: 0.8;
+}
+
+.unavailable { 
+    display: none; 
+}
+
+.active-filter {
+    background-color: #2196F3; /* Синий - активно фильтруется */
+    border: 1px solid #0d47a1;
+}
+
+/* Стили для зависимого, отключенного фильтра */
+.range-container.disabled-filter {
+    pointer-events: none; 
+    opacity: 0.4; /* Делаем полупрозрачным */
+    background-color: #f7f7f7;
+}
+
+/* --- Стили для Таблицы --- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    background-color: white;
+}
+
+.data-table th, .data-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.data-table th {
+    background-color: #4CAF50;
+    color: white;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 0.1em;
+}
+
+.data-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Стили для объединенных ячеек */
+.data-table td div {
+    line-height: 1.2;
+    padding: 2px 0;
+}
+
+.price-data {
+    font-weight: bold;
+    color: #007bff; /* Стиль для цены */
+}
+
+/* Стили для Марка/Модель */
+.model-data {
+    font-weight: bold;
+}
+.model-winter {
+    color: #007bff; /* Синий для Зимы */
+}
+.model-summer {
+    color: #ff4500; /* Красный/оранжевый для Лета */
+}
+
+/* Стили для поля SIZE */
+.size-n-data {
+    color: #006400; /* Темно-зеленый */
+    font-weight: bold;
+}
+
+.size-c-data {
+    text-decoration: underline;
+}
+
+/* Комбинированный стиль */
+.size-n-data.size-c-data {
+    color: #006400;
+    text-decoration: underline;
+    font-weight: bold;
+}
